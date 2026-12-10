@@ -1,0 +1,3 @@
+# Sitio en revisión: solo accesible con el enlace. Quitar cuando se lance al público.
+User-agent: *
+Disallow: /
