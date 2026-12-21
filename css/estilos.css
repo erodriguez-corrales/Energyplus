@@ -498,3 +498,18 @@ html.lenis,html.lenis body{height:auto}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
+
+/* Franja de patrocinadores al pie de la portada (derecha a izquierda) */
+.portada{flex-direction:column;align-items:stretch}
+.portada__grid{flex:1 0 auto;align-content:center;padding-bottom:22px}
+.patros{flex:none;width:100%;padding-bottom:22px}
+.patros__tit{font-size:.72rem;font-weight:550;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d);text-align:center;margin-bottom:12px}
+.patros__ventana{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.patros__pista{display:flex;width:max-content;animation:patros-mover 85s linear infinite}
+.patros__pista ul{display:flex;flex:none;align-items:center}
+.patros__pista li{flex:none;margin-right:clamp(64px,9vw,130px)}
+.patros__pista img{display:block;height:50px;width:auto;max-width:none}
+.patros__ventana:hover .patros__pista,.patros__ventana:focus-visible .patros__pista{animation-play-state:paused}
+@keyframes patros-mover{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:899px){.patros__pista img{height:40px}.patros__pista{animation-duration:65s}}
+@media (prefers-reduced-motion:reduce){.patros__pista{animation:none}}
