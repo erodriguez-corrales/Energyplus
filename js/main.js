@@ -344,9 +344,10 @@
     const lista = $('[data-sp-lista]'), texto = $('[data-sp-texto]'), ventana = $('[data-ventana]');
     if (!lista || !texto || !ventana || !pista) return;
     const botones = $$('[data-sp]', lista);
-    // Juan: se toma del HTML de la página (sin las marcas de los revelados de scroll)
+    // El primero de la lista (el botón con is-on): se toma del HTML de la página (sin las marcas de los revelados de scroll)
     const limpio = (el) => { const c = el.cloneNode(true); $$('[data-reveal],[data-split],[data-chips]', c).forEach((n) => { n.removeAttribute('data-reveal'); n.removeAttribute('data-split'); n.removeAttribute('data-chips'); n.removeAttribute('style'); }); return c.innerHTML; };
-    const datos = { juan: { fotos: pista.innerHTML, texto: limpio(texto), nombre: 'Juan Rodríguez Benavides' } };
+    const primero = botones.find((b) => b.classList.contains('is-on')) || botones[0];
+    const datos = { [primero.dataset.sp]: { fotos: pista.innerHTML, texto: limpio(texto), nombre: $('.sp__nombre', primero).textContent } };
     const MAS = '<path pathLength="1" d="M100 0H200V100H300V200A100 100 0 0 0 200 300H100V200H0V100A100 100 0 0 0 100 0Z"/>';
     const leer = (b) => {
       const id = b.dataset.sp;
